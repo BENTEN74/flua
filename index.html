@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flua - 世界花卉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #0a0a0a;
+            color: white;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+        h1 {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 24px;
+            z-index: 10;
+        }
+        .globe {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #1a472a, #0a2818);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+        }
+        .point {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .point:hover {
+            transform: scale(1.5);
+        }
+        .europa { top: 30%; left: 50%; background: #4a9eff; box-shadow: 0 0 10px #4a9eff; }
+        .asia { top: 35%; left: 65%; background: #ff6b6b; box-shadow: 0 0 10px #ff6b6b; }
+        .africa { top: 55%; left: 52%; background: #ffd93d; box-shadow: 0 0 10px #ffd93d; }
+        .america { top: 40%; left: 25%; background: #6bcf7f; box-shadow: 0 0 10px #6bcf7f; }
+        .oceania { top: 70%; left: 75%; background: #c44dff; box-shadow: 0 0 10px #c44dff; }
+        .info {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0,0,0,0.8);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #333;
+            display: none;
+        }
+        .info.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <h1>Flua - 世界花卉</h1>
+    
+    <div class="globe">
+        <div class="point europa" onclick="showRegion('Europa')"></div>
+        <div class="point asia" onclick="showRegion('Asia')"></div>
+        <div class="point africa" onclick="showRegion('África')"></div>
+        <div class="point america" onclick="showRegion('América')"></div>
+        <div class="point oceania" onclick="showRegion('Oceanía')"></div>
+    </div>
+    
+    <div class="info" id="info">
+        <h2 id="region-name"></h2>
+        <p>Próximamente: flores de esta zona</p>
+    </div>
+
+    <script>
+        function showRegion(name) {
+            document.getElementById('region-name').textContent = 'Región: ' + name;
+            document.getElementById('info').classList.add('show');
+        }
+    </script>
+</body>
+</html>
